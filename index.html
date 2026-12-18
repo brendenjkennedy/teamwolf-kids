@@ -1141,6 +1141,13 @@ input,textarea{cursor:text!important}
   .nav .ni>a.grown{background:var(--den);color:var(--cream);font-size:16px}
   .mega{display:none}
 }
+/* Film Competition strip (for grown-ups and older siblings); hides itself after entries close */
+.filmbar{display:block;background:var(--den);color:var(--cream);text-align:center;text-decoration:none;font:700 14px/1.35 var(--body);padding:10px 18px}
+.filmbar b{color:var(--gold);font-weight:800}
+.filmbar .go{border-bottom:2px solid var(--gold);white-space:nowrap;margin-left:6px}
+.filmbar:hover .go{color:var(--gold)}
+.filmbar .sh{display:none}
+@media(max-width:640px){.filmbar{font-size:13px;padding:9px 14px}.filmbar .lg{display:none}.filmbar .sh{display:inline}}
 /* grown-up gate */
 #gate{position:fixed;inset:0;z-index:210;background:rgba(46,0,1,.72);display:none;align-items:center;justify-content:center;padding:20px}
 #gate.on{display:flex;animation:in .3s ease}
@@ -1654,6 +1661,8 @@ input,textarea{cursor:text!important}
 </style>
 </head>
 <body>
+<a class="filmbar" id="filmbar" href="https://teamwolf.org/film/" data-gate data-gate-to="teamwolf.org, to see Team Wolf’s film competition for high school students"><span class="lg"><b>Know a high schooler?</b> <span id="fbTxt">Team Wolf’s first film competition opens January 7.</span></span><span class="sh"><b>High schoolers:</b> make a wolf film.</span><span class="go"><span class="lg">Grown-ups, see it</span><span class="sh">See it</span>&nbsp;↗</span></a>
+<script>(function(){var b=document.getElementById("filmbar"),t=Date.now();if(t>=Date.parse("2027-03-16T07:00:00Z")){b.remove();return}if(t>=Date.parse("2027-01-07T08:00:00Z"))document.getElementById("fbTxt").textContent="Team Wolf’s first film competition is open until March 15."})()</script>
 
 <header class="top">
   <div class="wrap">
@@ -2846,7 +2855,7 @@ window.addEventListener(&#x27;load&#x27;, reportHeight);
 </footer>
 
 <script>
-function toTop(){var t=document.querySelector('header')||document.body;try{t.scrollIntoView({block:'start',behavior:'instant'})}catch(e){t.scrollIntoView(true)}}
+function toTop(){var t=document.getElementById('filmbar')||document.querySelector('header')||document.body;try{t.scrollIntoView({block:'start',behavior:'instant'})}catch(e){t.scrollIntoView(true)}}
 </script>
 <script>
 (function(){
